@@ -1,11 +1,11 @@
 import "./globals.css"
 import type { Metadata } from "next"
-import { Playfair_Display, Inter } from "next/font/google"
+import { Cormorant_Garamond, Inter } from "next/font/google"
 
-const playfair = Playfair_Display({
+const playfair = Cormorant_Garamond({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-playfair",
+  variable: "--font-cormorant",
 })
 
 const inter = Inter({

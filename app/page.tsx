@@ -1,103 +1,62 @@
+import Image from "next/image"
 import { siteData } from "./data"
 
 export default function Home() {
+  const whatsapp = `https://wa.me/${siteData.whatsapp}`
+  const links = [
+    { label: "Instagram", href: siteData.instagram },
+    { label: "Ver Avaliações", href: siteData.googleMaps },
+    { label: "Localização", href: siteData.googleMaps },
+  ]
   return (
-    <main className="bg-white text-gray-900">
-
-      {/* HERO */}
-      <section className="min-h-screen flex flex-col items-center justify-center px-6 lg:px-20 py-24 text-center">
-
-        <img
-          src="/dra-alanis.jpg"
-          alt={siteData.name}
-          className="w-80 h-80 object-cover rounded-3xl shadow-2xl mb-10"
-        />
-
-        <h1 className="text-4xl lg:text-5xl font-semibold tracking-tight">
-          {siteData.name}
-        </h1>
-
-        <p className="text-gray-500 mt-2">
-          {siteData.cro}
-        </p>
-
-        <p className="text-lg text-gray-700 max-w-xl mt-6 leading-relaxed">
-          {siteData.subtitle}
-        </p>
-
-      </section>
-
-      {/* LINKS PRINCIPAIS - ESTILO DR LUIZ */}
-      <section className="px-6 pb-20">
-        <div className="max-w-md mx-auto space-y-4">
-
-          <a
-            href={`https://wa.me/${siteData.whatsapp}`}
-            target="_blank"
-            className="block bg-black text-white text-center py-4 rounded-xl text-lg font-medium hover:opacity-90 transition"
-          >
-            Agendar pelo WhatsApp
-          </a>
-
-          <a
-            href={siteData.instagram}
-            target="_blank"
-            className="block bg-gray-100 text-center py-4 rounded-xl text-lg font-medium hover:bg-gray-200 transition"
-          >
-            Instagram
-          </a>
-
-          <a
-            href={siteData.googleMaps}
-            target="_blank"
-            className="block bg-gray-100 text-center py-4 rounded-xl text-lg font-medium hover:bg-gray-200 transition"
-          >
-            Ver Avaliações
-          </a>
-
-          <a
-            href={siteData.googleMaps}
-            target="_blank"
-            className="block bg-gray-100 text-center py-4 rounded-xl text-lg font-medium hover:bg-gray-200 transition"
-          >
-            Localização
-          </a>
-
+    <main>
+      <header className="site-header">
+        <div className="shell header-inner">
+          <a className="brand" href="#inicio">{siteData.name}<small>{siteData.cro}</small></a>
+          <nav aria-label="Navegação principal">
+            <a href="#tratamentos">Tratamentos</a>
+            <a className="cta header-cta" href={whatsapp} target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a>
+          </nav>
+        </div>
+      </header>
+      <section id="inicio" className="hero shell">
+        <div className="hero-copy">
+          <p className="eyebrow">{siteData.cro}</p>
+          <h1>{siteData.name}</h1>
+          <span className="gold-rule" aria-hidden="true" />
+          <p className="intro">{siteData.subtitle}</p>
+          <a className="cta" href={whatsapp} target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+        <div className="portrait">
+          <Image src="/dra-alanis.jpg" alt={siteData.name} fill priority sizes="(max-width: 760px) 90vw, 45vw" className="portrait-image" />
         </div>
       </section>
-
-      {/* SERVIÇOS */}
-      <section className="py-24 px-6 bg-gray-50">
-        <div className="max-w-6xl mx-auto">
-
-          <h2 className="text-3xl font-semibold text-center mb-16">
-            Tratamentos
-          </h2>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <section className="quick-links" aria-label="Links principais">
+        <div className="shell link-grid">
+          {links.map(link => <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer">{link.label}<span aria-hidden="true">↗</span></a>)}
+        </div>
+      </section>
+      <section id="tratamentos" className="treatments">
+        <div className="shell">
+          <h2>Tratamentos</h2>
+          <span className="gold-rule" aria-hidden="true" />
+          <div className="service-grid">
             {siteData.services.map((service, i) => (
-              <div
-                key={i}
-                className="bg-white p-8 rounded-3xl shadow-md hover:shadow-xl transition"
-              >
-                <h3 className="text-xl font-semibold mb-4">
-                  {service.title}
-                </h3>
-                <p className="text-gray-600 leading-relaxed">
-                  {service.desc}
-                </p>
-              </div>
+              <article className="service" key={service.title}>
+                <span className="service-number" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{service.title}</h3>
+                <p>{service.desc}</p>
+              </article>
             ))}
           </div>
-
         </div>
       </section>
-
-      {/* RODAPÉ MINIMALISTA */}
-      <footer className="py-12 text-center text-gray-500 text-sm">
-        {siteData.address}
+      <footer className="site-footer">
+        <div className="shell footer-inner">
+          <div><a className="brand" href="#inicio">{siteData.name}<small>{siteData.cro}</small></a><address>{siteData.address}</address></div>
+          <a className="cta" href={whatsapp} target="_blank" rel="noopener noreferrer">Agendar pelo WhatsApp</a>
+        </div>
       </footer>
-
     </main>
   )
 }
